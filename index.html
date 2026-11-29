@@ -1,326 +1,374 @@
 <!DOCTYPE html>
-<html lang="no">
+<html lang="no" class="scroll-smooth">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>YT Solutions – Rimelige nettsider</title>
-
-  <!-- Meta for sharing -->
+  <meta name="theme-color" content="#F6F5F1" />
+  <title>YT Solutions – Nettsider for små bedrifter i Arendal</title>
+  <meta name="description" content="Profesjonelle nettsider til fast pris for små bedrifter i Arendal. Mobilvennlig, rask og klar på 3–5 dager." />
   <meta property="og:title" content="YT Solutions – Nettsider for små bedrifter i Arendal" />
   <meta property="og:description" content="Mobilvennlig, rask og enkel nettside. Skreddersydd for deg." />
   <meta property="og:image" content="media/logo.png" />
-
   <link rel="icon" type="image/png" href="media/favicon.png" />
-   <link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible+Mono:ital,wght@0,200..800;1,200..800&family=Inconsolata:wght@200..900&family=Nunito:ital,wght@0,200..1000;1,200..1000&family=Stack+Sans+Notch:wght@200..700&display=swap" rel="stylesheet">
 
-  <!-- Tailwind CSS -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,600;12..96,700;12..96,800&family=DM+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+  <script src="https://cdn.tailwindcss.com/3.4.17"></script>
   <script>
     tailwind.config = {
       theme: {
         extend: {
           fontFamily: {
-            nunito: ["Nunito", "sans-serif"],
-            inconsolata: ["Inconsolata", "monospace"],
-            atkinson: ["Atkinson Hyperlegible Mono", "monospace"],
-            stacksans: ["Stack Sans Notch", "sans-serif"],
+            display: ["Bricolage Grotesque", "sans-serif"],
+            body: ["DM Sans", "sans-serif"],
+          },
+          colors: {
+            paper: "#F6F5F1",
+            sand: "#ECEAE3",
+            ink: "#101714",
+            forest: "#0d2b26",
+            mint: "#00d1b2",
+            deep: "#0a7566",
+            muted: "#5b645f",
+            rule: "#dcd9d0",
           },
         },
       },
+    };
+  </script>
+  <style type="text/tailwindcss">
+    @layer base {
+      body { @apply font-body text-ink bg-paper antialiased; }
+      h1, h2, h3 { @apply font-display; }
+      :focus-visible { outline: 3px solid #00d1b2; outline-offset: 3px; border-radius: 6px; }
+      summary::-webkit-details-marker { display: none; }
     }
-</script>
-  <script src="https://cdn.tailwindcss.com"></script>
+    @keyframes rise { from { opacity: 0; transform: translateY(16px); } to { opacity: 1; transform: none; } }
+    .hero-in { animation: rise .8s ease-out both; }
+    .hero-in-2 { animation: rise .8s .15s ease-out both; }
+    @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto !important; } * { transition: none !important; animation: none !important; } }
+  </style>
 </head>
-<body class="bg-gray-50 text-gray-800">
+<body>
 
-  <!-- NAVBAR -->
-  <header class="fixed top-0 left-0 w-full bg-white/70 z-50">
-    <div class="max-w-7xl mx-auto px-6 py-4 flex items-center justify-between">
-      <div class="flex items-center gap-3">
-        <img src="media/logo3.png" class="w-14 h-14 rounded-full" />
-        <span class="text-xl font-semibold">YT Solutions</span>
-      </div>
-
-      <!-- Hamburger button -->
-      <button id="menu-btn" class="md:hidden flex flex-col gap-1">
-        <span class="block w-6 h-0.5 bg-gray-800"></span>
-        <span class="block w-6 h-0.5 bg-gray-800"></span>
-        <span class="block w-6 h-0.5 bg-gray-800"></span>
-      </button>
-      
-     <!-- Desktop & mobile nav -->
-<nav id="mobile-menu" 
-     class="hidden bg-white/70 md:flex flex-col md:flex-row gap-4 md:gap-8 text-gray-700 absolute md:static top-20 left-0 w-full md:w-auto p-6 md:p-0 shadow md:shadow-none items-center text-center">
-          <a href="#tjenester" class="px-3 py-2 rounded hover:bg-[#333] hover:text-[#00d1b2] transition-colors duration-200">Tjenester</a>
-          <a href="#referanser" class="px-3 py-2 rounded hover:bg-[#333] hover:text-[#00d1b2] transition-colors duration-200">Referanser</a>
-          <a href="#pakker" class="px-3 py-2 rounded hover:bg-[#333] hover:text-[#00d1b2] transition-colors duration-200">Priser</a>
-          <a href="#kontakt" class="px-3 py-2 rounded hover:bg-[#333] hover:text-[#00d1b2] transition-colors duration-200">Kontakt</a>
+  <!-- HEADER -->
+  <header class="absolute inset-x-0 top-0 z-50">
+    <div class="mx-auto flex max-w-7xl items-center justify-between px-6 py-5">
+      <a href="#top" class="flex items-center gap-3">
+        <img src="media/logo3.png" alt="YT Solutions logo" class="h-11 w-11 rounded-full object-cover" />
+        <span class="font-display text-xl font-bold tracking-tight">YT Solutions</span>
+      </a>
+      <nav class="hidden items-center gap-9 md:flex" aria-label="Hovedmeny">
+        <a href="#prosjekt" class="text-[15px] font-medium hover:text-deep">Prosjekt</a>
+        <a href="#tjenester" class="text-[15px] font-medium hover:text-deep">Tjenester</a>
+        <a href="#pakker" class="text-[15px] font-medium hover:text-deep">Priser</a>
+        <a href="#faq" class="text-[15px] font-medium hover:text-deep">Spørsmål</a>
+        <a href="#kontakt" class="rounded-full bg-ink px-6 py-3 text-[15px] font-semibold text-white transition hover:bg-deep">Kontakt oss</a>
       </nav>
+      <button id="menu-btn" class="flex h-11 w-11 flex-col items-center justify-center gap-1.5 md:hidden" aria-label="Åpne meny" aria-expanded="false" aria-controls="mobile-menu">
+        <span class="block h-0.5 w-6 bg-ink"></span><span class="block h-0.5 w-6 bg-ink"></span><span class="block h-0.5 w-6 bg-ink"></span>
+      </button>
     </div>
-  
+    <nav id="mobile-menu" class="mx-4 hidden rounded-2xl bg-white px-6 pb-5 pt-3 shadow-xl md:hidden" aria-label="Mobilmeny">
+      <a href="#prosjekt" class="block py-3 font-semibold">Prosjekt</a>
+      <a href="#tjenester" class="block py-3 font-semibold">Tjenester</a>
+      <a href="#pakker" class="block py-3 font-semibold">Priser</a>
+      <a href="#faq" class="block py-3 font-semibold">Spørsmål</a>
+      <a href="#kontakt" class="mt-2 block rounded-full bg-ink px-3 py-3 text-center font-semibold text-white">Kontakt oss</a>
+    </nav>
   </header>
 
-  <!-- HERO SECTION -->
-  <section class="bg-gradient-to-br from-blue-50 to-white">
-    <div class="pt-40 pb-24   lg:grid lg:grid-cols-2   max-w-6xl mx-auto">
-<div class="text-center lg:text-start mx-auto max-w-xl">
-  <h1 class="text-4xl md:text-5xl font-extrabold mb-4 font-stacksans">
-    Enkle og rimelige nettsider for små bedrifter
-  </h1>
-
-  <p class="text-lg text-gray-600">
-    ✔ Mobilvennlig &nbsp; ✔ Online på 3 dager &nbsp; ✔ Fast pris – ingen overraskelser
-  </p>
-
-  <a href="#kontakt"
-     class="mt-6 inline-block bg-[#333] text-[#00d1b2] px-8 py-3 rounded-xl shadow 
-            hover:bg-[#00d1b2] hover:text-[#333]">
-    Få et uforpliktende tilbud
-  </a>
-</div>
-
-    <img src="media/hero2.png" class="w-full">
-    </div>
-   
-  </section>
-
-  <!-- DETTE TILBYR JEG -->
-   
-        <!-- 
-  <section id="tjenester" class="max-w-6xl mx-auto px-6 py-16">
-    <h2 class="text-3xl font-bold mb-4">Dette tilbyr jeg</h2>
-    <p class="text-gray-700 mb-6">Jeg hjelper små bedrifter og private med å komme på nett – raskt og enkelt.</p>
-    
-    <div class=" gap-6 mt-8 h-100">
-
-      <div class=" w-full h-100 grid md:grid-cols-2 gap-10">
-      <div class="items-center py-16">
-          <h3 class="text-2xl my-6 text-[#00d1b2]">
-          Mobilvennlig og rask nettside
-        </h3>
-        <p>
-          Gi besøkende en opplevelse som føles like naturlig som å bla i en mobilapp. En mobilvennlig og rask nettside gjør at innholdet ditt er tilgjengelig på sekunder – akkurat der brukerne er. Med sømløs navigasjon og høy ytelse skaper du et profesjonelt inntrykk fra første klikk.
+  <main id="top">
+    <!-- HERO -->
+    <section class="mx-auto max-w-7xl px-6 pb-10 pt-36 lg:pt-44">
+      <div class="hero-in max-w-5xl">
+        <p class="mb-6 inline-flex items-center gap-2 rounded-full bg-sand px-4 py-2 text-sm font-semibold">
+          <span class="h-2 w-2 rounded-full bg-mint"></span> Webutvikler i Arendal · Fast pris fra kr 2 500
         </p>
+        <h1 class="text-[2.75rem] font-extrabold leading-[1.02] tracking-[-0.03em] sm:text-7xl lg:text-[6.25rem]">
+          Nettsider som gjør små bedrifter lette å finne.
+        </h1>
       </div>
-        <img src="media/mobilvennlig.png" class="">
-      </div>
-
-      <div class=" w-full h-100 grid md:grid-cols-2 gap-10 ">
-        <img src="media/egetdesign.png" class="w-full">
-      <div class="items-center py-16">
-          <h3 class="text-2xl my-6 text-[#00d1b2]">
-          Eget design med ditt innehold
-        </h3>
-        <p>
-       Der dine ideer møter moderne design. Du leverer historien og uttrykket, jeg bygger rammen som gjør at budskapet ditt står sterkt og ser profesjonelt ut på alle skjermer.    
-          </p>
-      </div>
-        
-      </div>
-
-      <div class=" w-full h-100 grid md:grid-cols-2 gap-10">
-      <div class="items-center py-16">
-          <h3 class="text-2xl my-6 text-[#00d1b2]">
-          Google kart og kontakt skjema
-        </h3>
-        <p>
-          La kundene finne deg – og nå deg – uten stress. Med Google-kart og et lettvint kontaktskjema får brukerne både oversikt og en rask måte å ta kontakt på.
+      <div class="hero-in-2 mt-8 grid items-end gap-8 lg:grid-cols-[1.2fr_1fr]">
+        <p class="max-w-xl text-xl leading-relaxed text-muted">
+          Raske, mobilvennlige nettsider for lokale bedrifter og privatpersoner. Fast pris, klar på 3–5 dager, og uten teknisk prat.
         </p>
-      </div>
-        <img src="media/kartogskjema.png" class="">
-      </div>
-
-      
-      <div class=" w-full h-100 grid md:grid-cols-2 gap-10 ">
-        <img src="media/published.png" class="w-full">
-      <div class="items-center py-16">
-          <h3 class="text-2xl my-6 text-[#00d1b2]">
-          Ferdig publisert innen 3-5 dager
-        </h3>
-        <p>
-       Der dine ideer møter moderne design. Du leverer historien og uttrykket, jeg bygger rammen som gjør at budskapet ditt står sterkt og ser profesjonelt ut på alle skjermer.    
-          </p>
-      </div>
-        
+        <div class="flex flex-col gap-3 sm:flex-row lg:justify-end">
+          <a href="#kontakt" class="rounded-full bg-ink px-8 py-4 text-center font-semibold text-white transition hover:bg-deep">Få tilbud på nettside</a>
+          <a href="#prosjekt" class="rounded-full border border-ink/25 px-8 py-4 text-center font-semibold transition hover:bg-white">Se tidligere arbeid</a>
+        </div>
       </div>
 
+      <div class="hero-in-2 mt-14 overflow-hidden rounded-[2rem] bg-forest p-6 sm:p-12">
+        <img src="media/hero2.png" alt="Eksempel på nettside på mobil og PC" class="mx-auto w-full max-w-4xl" />
+      </div>
+    </section>
 
-
-    </div>
-  </section>
-   -->
-  <section id="tjenester" class="max-w-6xl mx-auto px-6 py-16">
-  <h2 class="text-3xl font-bold mb-4">Dette tilbyr jeg</h2>
-  <p class="text-gray-700 mb-8">
-    Jeg hjelper små bedrifter og private med å komme på nett – raskt og enkelt.
-  </p>
-
-  <div class="grid lg:grid-cols-2 gap-12">
-
-    <!-- Mobilvennlig -->
-   <div class="relative h-[620px]  overflow-hidden bg-black flex items-center">
-  <div class="px-8 max-w-xl text-white">
-    <h3 class="text-2xl mb-4 text-[#00d1b2] font-semibold">
-      Mobilvennlig og rask nettside
-    </h3>
-    <p class="leading-relaxed">
-      Gi besøkende en opplevelse som føles like naturlig som å bla i en mobilapp.
-      En mobilvennlig og rask nettside gjør at innholdet ditt er tilgjengelig på
-      sekunder – akkurat der brukerne er.
-    </p>
-  </div>
-</div>
-
-
-<!-- Eget design -->
-<div class="relative h-[620px]  overflow-hidden bg-black flex items-center">
-  <div class="px-8 max-w-xl text-white">
-    <h3 class="text-2xl mb-4 text-[#00d1b2] font-semibold">
-      Eget design med ditt innhold
-    </h3>
-    <p class="leading-relaxed">
-      Der dine ideer møter moderne design. Du leverer historien og uttrykket,
-      jeg bygger rammen som gjør at budskapet ditt står sterkt og ser
-      profesjonelt ut på alle skjermer.
-    </p>
-  </div>
-</div>
-
-
-<!-- Google kart -->
-<div class="relative h-[620px]  overflow-hidden bg-black flex items-center">
-  <div class="px-8 max-w-xl text-white">
-    <h3 class="text-2xl mb-4 text-[#00d1b2] font-semibold">
-      Google kart og kontaktskjema
-    </h3>
-    <p class="leading-relaxed">
-      La kundene finne deg – og nå deg – uten stress. Med Google-kart og
-      et lettvint kontaktskjema får brukerne både oversikt og en rask måte
-      å ta kontakt på.
-    </p>
-  </div>
-</div>
-
-
-   <!-- Publisert -->
-<div class="relative h-[620px]  overflow-hidden bg-black flex items-center">
-  <div class="px-8 max-w-xl text-white">
-    <h3 class="text-2xl mb-4 text-[#00d1b2] font-semibold">
-      Ferdig publisert innen 3–5 dager
-    </h3>
-    <p class="leading-relaxed">
-      Du slipper teknisk stress. Jeg tar meg av alt fra design til publisering,
-      slik at nettsiden din er klar raskt og ser profesjonell ut fra dag én.
-    </p>
-  </div>
-</div>
-
-
-  </div>
-</section>
-
-
-  <!-- HVORFOR VELGE MEG -->
-  <section class=" py-16 border-t border-gray-200 bg-blue-50 ">
-    <div class="max-w-6xl mx-auto px-6 lg:grid grid-cols-2 md:flex md:flex-col ">
-      <div>
-        <h2 class="text-5xl  font-bold mb-6">Hvorfor velge meg?</h2>
-      <ul class="space-y-2 text-gray-700 text-2xl">
-        <li>✔ Jeg gjør det enkelt – ingen teknisk prat</li>
-        <li>✔ Fast, lav pris</li>
-        <li>✔ Lokal og tilgjengelig</li>
-        <li>✔ Skreddersydd for små bedrifter</li>
+    <!-- TRYGGHET -->
+    <section class="mx-auto max-w-7xl px-6 py-12">
+      <ul class="grid gap-x-8 gap-y-6 border-y border-rule py-8 sm:grid-cols-2 lg:grid-cols-4">
+        <li><p class="font-display text-2xl font-bold">3–5 dager</p><p class="mt-1 text-muted">fra avtale til live nettside</p></li>
+        <li><p class="font-display text-2xl font-bold">Fast pris</p><p class="mt-1 text-muted">avtalt på forhånd, ingen overraskelser</p></li>
+        <li><p class="font-display text-2xl font-bold">Mobil først</p><p class="mt-1 text-muted">fungerer på alle skjermer</p></li>
+        <li><p class="font-display text-2xl font-bold">Lokal i Arendal</p><p class="mt-1 text-muted">enkel å nå, lett å snakke med</p></li>
       </ul>
+    </section>
 
-      </div>
-      <div class="md:mt-6 ">
-        <strong class="text-[#333]">Om meg</strong><br>
-        <p class="text-[#333] leading-relaxed">
-          
-Jeg er en utvikler basert i Arendal som brenner for å hjelpe lokale virksomheter og privatpersoner med å bli synlige på nett. Enten du driver en liten bedrift, et enkeltpersonforetak, eller er en privatperson som ønsker en profesjonell tilstedeværelse på nettet, kan jeg hjelpe deg med å komme i gang – enkelt, trygt og uten teknisk stress.
+    <!-- PROSJEKT -->
+    <section id="prosjekt" class="mx-auto max-w-7xl scroll-mt-10 px-6 py-24">
+      <h2 class="max-w-3xl text-4xl font-bold leading-tight tracking-tight sm:text-5xl">Noen av nettsidene jeg har laget</h2>
 
-Jeg har særlig fokus på små aktører som ofte blir oversett av store byråer – alt fra frisører, håndverkere og kaféer til influensere, innholdsskapere og kunstnere som trenger en personlig nettside eller portefølje.
-
-Du trenger ikke å ha erfaring med nettsider fra før. Jeg veileder deg gjennom hele prosessen og sørger for at du får en løsning som passer dine behov og ditt budsjett – enten det gjelder en enkel informasjonsside, en blogg, eller en mer visuell portefølje som fremhever deg eller din virksomhet.        </p>
-      </div>
-    </div>
-  </section>
-
-  <!-- REFERANSER -->
-  <section id="referanser" class="max-w-6xl mx-auto px-6 py-16 ">
-    <h2 class="text-3xl font-bold mb-8">Referanser</h2>
-    <div class="flex gap-4">
-          <div class="flex ">
-        <a href="https://misspizza.no/" target="_blank" class="block bg-white rounded-xl shadow p-4 hover:shadow-lg transition">
-      <img src="media/misspizza.png" class="rounded-lg mb-3" />
-      <p class="text-gray-600">Responsivt design i praksis – Miss Pizza sin nettside tilpasser seg alle skjermstørrelser.</p>
-    </a>
-
-    
-    </div>
-    
-
-    </div>
-  </section>
-
-  <!-- PAKKER -->
-  <section id="pakker" class="bg-gray-100 py-16">
-    <div class="max-w-6xl mx-auto px-6">
-      <h2 class="text-3xl font-bold mb-10 text-center">Nettsidepakker</h2>
-
-      <div class="grid md:grid-cols-3 gap-8">
-        <div class="bg-white shadow rounded-2xl p-6 transform transition-transform duration-300 hover:scale-110">
-          <h3 class="text-2xl font-semibold mb-2">Mini pakke</h3>
-          <p class="text-gray-700 mb-4 font-semibold">1 side</p>
-          <p class="text-gray-600 mb-4">Perfekt for åpningstider, kontaktinfo og kart.</p>
-          <p class="text-gray-600 mb-4">Gi virksomheten din en digital tilstedeværelse med en enkel og effektiv nettside som tydelig formidler hvem du er, og gjør det lett for kundene å komme i kontakt med deg.</p>
-          <p class="text-xl font-bold text-[#00d1b2]">Fra kr 2 500</p>
+      <a href="https://misspizza.no/" target="_blank" rel="noopener" class="group mt-12 grid items-center gap-8 overflow-hidden rounded-[2rem] bg-white p-4 transition hover:shadow-2xl lg:grid-cols-[1.5fr_1fr] lg:p-5">
+        <div class="overflow-hidden rounded-3xl bg-sand">
+          <img src="media/misspizza.png" alt="Miss Pizza sin nettside" class="w-full transition duration-500 group-hover:scale-[1.02]" />
         </div>
-       <div class="bg-white shadow rounded-2xl p-6 transform transition-transform duration-300 hover:scale-110">
-        <h3 class="text-2xl font-semibold mb-2">Standard pakke</h3>
-        <p class="text-gray-700 mb-4 font-semibold">3–5 sider</p>
-        <p class="text-gray-700 mb-4">Alt fra Mini pakke, tjenester, kontakt, galleri m.m</p>
-        <p class="text-gray-600 mb-4">Bygg tillit og synlighet med en profesjonell nettside som samler all viktig informasjon om deg og det du tilbyr – på ett sted.</p>
-        <p class="text-xl font-bold text-[#00d1b2]">Fra kr 5 500</p>
-      </div>
+        <div class="px-4 pb-6 lg:px-8 lg:pb-0">
+          <h3 class="text-3xl font-bold tracking-tight">Miss Pizza</h3>
+          <p class="mt-4 max-w-md text-lg leading-relaxed text-muted">Responsivt design i praksis. Nettsiden tilpasser seg alle skjermstørrelser, fra mobil til stor skjerm.</p>
+          <span class="mt-8 inline-flex items-center gap-2 font-semibold text-deep">Besøk misspizza.no <svg class="h-4 w-4 transition group-hover:translate-x-1" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
+        </div>
+      </a>
+    </section>
 
-        <div class="bg-white shadow rounded-2xl p-6 transform transition-transform duration-300 hover:scale-110">
-          <h3 class="text-2xl font-semibold mb-2">Skreddersydd</h3>
-          <p class="text-gray-600 mb-4">Få en løsning tilpasset dine behov.</p>
+    <!-- TJENESTER -->
+    <section id="tjenester" class="scroll-mt-10 bg-sand py-24">
+      <div class="mx-auto max-w-7xl px-6">
+        <h2 class="max-w-3xl text-4xl font-bold leading-tight tracking-tight sm:text-5xl">Alt du trenger for å komme på nett</h2>
+        <p class="mt-5 max-w-xl text-lg leading-relaxed text-muted">Jeg hjelper små bedrifter og privatpersoner med å komme på nett, raskt og enkelt.</p>
+
+        <div class="mt-14 grid gap-5 lg:grid-cols-6">
+          <article class="rounded-[2rem] bg-forest p-8 text-white sm:p-10 lg:col-span-4">
+            <svg class="h-10 w-10 text-mint" fill="none" stroke="currentColor" stroke-width="1.6" viewBox="0 0 24 24" aria-hidden="true"><rect x="7" y="2" width="10" height="20" rx="2"/><path d="M11 18h2"/></svg>
+            <h3 class="mt-16 text-3xl font-bold tracking-tight sm:text-4xl">Mobilvennlig og rask nettside</h3>
+            <p class="mt-4 max-w-lg text-lg leading-relaxed text-white/70">Innholdet laster på sekunder og føles like naturlig som en mobilapp. Der brukerne er, er siden din.</p>
+          </article>
+          <article class="rounded-[2rem] bg-mint p-8 sm:p-10 lg:col-span-2">
+            <svg class="h-10 w-10" fill="none" stroke="currentColor" stroke-width="1.6" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>
+            <h3 class="mt-16 text-2xl font-bold tracking-tight">Publisert innen 3–5 dager</h3>
+            <p class="mt-3 leading-relaxed">Jeg tar meg av alt fra design til publisering.</p>
+          </article>
+          <article class="rounded-[2rem] bg-white p-8 sm:p-10 lg:col-span-2">
+            <svg class="h-10 w-10 text-deep" fill="none" stroke="currentColor" stroke-width="1.6" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s7-6.2 7-11a7 7 0 10-14 0c0 4.8 7 11 7 11z"/><circle cx="12" cy="10" r="2.5"/></svg>
+            <h3 class="mt-16 text-2xl font-bold tracking-tight">Google-kart og kontaktskjema</h3>
+            <p class="mt-3 leading-relaxed text-muted">Kundene finner deg og når deg uten stress.</p>
+          </article>
+          <article class="rounded-[2rem] bg-white p-8 sm:p-10 lg:col-span-4">
+            <svg class="h-10 w-10 text-deep" fill="none" stroke="currentColor" stroke-width="1.6" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20l4-1 11-11a2.1 2.1 0 00-3-3L5 16l-1 4z"/></svg>
+            <h3 class="mt-16 text-3xl font-bold tracking-tight sm:text-4xl">Eget design med ditt innhold</h3>
+            <p class="mt-4 max-w-lg text-lg leading-relaxed text-muted">Du leverer historien og uttrykket. Jeg bygger rammen som får budskapet ditt til å stå sterkt på alle skjermer.</p>
+          </article>
         </div>
       </div>
-    </div>
-  </section>
+    </section>
 
-  <!-- KONTAKT -->
-  <section id="kontakt" class="max-w-6xl mx-auto px-6 py-16">
-    <div class="grid md:grid-cols-2 gap-8 items-center">
+    <!-- PROSESS -->
+    <section class="mx-auto max-w-7xl px-6 py-24">
+      <h2 class="max-w-3xl text-4xl font-bold leading-tight tracking-tight sm:text-5xl">Slik jobber jeg</h2>
+      <ol class="mt-14 grid gap-10 md:grid-cols-3">
+        <li class="border-t-2 border-ink pt-6">
+          <p class="font-display text-6xl font-extrabold text-deep">1</p>
+          <h3 class="mt-4 text-2xl font-bold">Vi snakkes</h3>
+          <p class="mt-3 leading-relaxed text-muted">Du forteller om bedriften og hva du trenger. Du får en fast pris før vi starter.</p>
+        </li>
+        <li class="border-t-2 border-ink pt-6">
+          <p class="font-display text-6xl font-extrabold text-deep">2</p>
+          <h3 class="mt-4 text-2xl font-bold">Jeg bygger</h3>
+          <p class="mt-3 leading-relaxed text-muted">Jeg designer og lager siden med ditt innhold. Du ser og kommenterer underveis.</p>
+        </li>
+        <li class="border-t-2 border-ink pt-6">
+          <p class="font-display text-6xl font-extrabold text-deep">3</p>
+          <h3 class="mt-4 text-2xl font-bold">Du går live</h3>
+          <p class="mt-3 leading-relaxed text-muted">Jeg publiserer og kontrollerer at alt fungerer på mobil, nettbrett og PC.</p>
+        </li>
+      </ol>
+    </section>
+
+    <!-- OM MEG -->
+    <section class="mx-auto max-w-7xl px-6 pb-24">
+      <div class="grid gap-12 rounded-[2rem] bg-white p-8 sm:p-14 lg:grid-cols-[auto_1fr_1fr] lg:items-start">
+        <img src="media/unnamed.png" alt="Yaser, grunnlegger av YT Solutions" class="h-40 w-40 rounded-3xl object-cover" />
+        <div>
+          <h2 class="text-3xl font-bold tracking-tight sm:text-4xl">Hvorfor velge meg?</h2>
+          <ul class="mt-6 space-y-3 text-lg">
+            <li class="flex gap-3"><span class="font-bold text-deep">✓</span>Enkelt, uten teknisk prat</li>
+            <li class="flex gap-3"><span class="font-bold text-deep">✓</span>Fast, lav pris</li>
+            <li class="flex gap-3"><span class="font-bold text-deep">✓</span>Lokal og tilgjengelig</li>
+            <li class="flex gap-3"><span class="font-bold text-deep">✓</span>Skreddersydd for små bedrifter</li>
+          </ul>
+        </div>
+        <div class="space-y-4 leading-relaxed text-muted">
+          <p>Jeg er en utvikler basert i Arendal som brenner for å hjelpe lokale virksomheter og privatpersoner med å bli synlige på nett.</p>
+          <p>Jeg fokuserer på små aktører som ofte blir oversett av store byråer: frisører, håndverkere, kaféer, influensere, innholdsskapere og kunstnere.</p>
+          <p>Du trenger ingen erfaring fra før. Jeg veileder deg hele veien.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- PRISER -->
+    <section id="pakker" class="scroll-mt-10 bg-forest py-24 text-white">
+      <div class="mx-auto max-w-7xl px-6">
+        <h2 class="max-w-3xl text-4xl font-bold leading-tight tracking-tight sm:text-5xl">Hva koster en nettside?</h2>
+        <p class="mt-5 max-w-2xl text-lg leading-relaxed text-white/70">Fast pris uten overraskelser. Prisene er «fra»-priser, og du får et eksakt tilbud for ditt prosjekt.</p>
+
+        <div class="mt-14 grid gap-5 lg:grid-cols-3">
+          <div class="flex flex-col rounded-[2rem] border border-white/15 p-8 sm:p-10">
+            <h3 class="text-2xl font-bold">Mini</h3>
+            <p class="mt-1 text-white/60">1 side</p>
+            <p class="mt-8 font-display text-5xl font-extrabold tracking-tight">kr 2 500</p>
+            <p class="text-sm text-white/60">fra</p>
+            <ul class="mt-8 space-y-3 text-white/80">
+              <li class="flex gap-3"><span class="text-mint">✓</span>Åpningstider og kontaktinfo</li>
+              <li class="flex gap-3"><span class="text-mint">✓</span>Google-kart</li>
+              <li class="flex gap-3"><span class="text-mint">✓</span>Tilpasset mobil</li>
+            </ul>
+            <a href="#kontakt" class="mt-10 rounded-full border border-white/30 px-6 py-3.5 text-center font-semibold transition hover:bg-white hover:text-ink">Velg Mini</a>
+          </div>
+
+          <div class="flex flex-col rounded-[2rem] bg-mint p-8 text-ink sm:p-10">
+            <div class="flex items-center justify-between">
+              <h3 class="text-2xl font-bold">Standard</h3>
+              <span class="rounded-full bg-ink px-3 py-1 text-xs font-bold text-white">Mest valgt</span>
+            </div>
+            <p class="mt-1 text-ink/70">3–5 sider</p>
+            <p class="mt-8 font-display text-5xl font-extrabold tracking-tight">kr 5 500</p>
+            <p class="text-sm text-ink/70">fra</p>
+            <ul class="mt-8 space-y-3">
+              <li class="flex gap-3"><span class="font-bold">✓</span>Alt fra Mini</li>
+              <li class="flex gap-3"><span class="font-bold">✓</span>Tjenester og kontaktside</li>
+              <li class="flex gap-3"><span class="font-bold">✓</span>Galleri og mer</li>
+            </ul>
+            <a href="#kontakt" class="mt-10 rounded-full bg-ink px-6 py-3.5 text-center font-semibold text-white transition hover:bg-white hover:text-ink">Velg Standard</a>
+          </div>
+
+          <div class="flex flex-col rounded-[2rem] border border-white/15 p-8 sm:p-10">
+            <h3 class="text-2xl font-bold">Skreddersydd</h3>
+            <p class="mt-1 text-white/60">Etter behov</p>
+            <p class="mt-8 font-display text-5xl font-extrabold tracking-tight">Tilbud</p>
+            <p class="text-sm text-white/60">etter samtale</p>
+            <ul class="mt-8 space-y-3 text-white/80">
+              <li class="flex gap-3"><span class="text-mint">✓</span>Blogg eller portefølje</li>
+              <li class="flex gap-3"><span class="text-mint">✓</span>Løsning tilpasset deg</li>
+              <li class="flex gap-3"><span class="text-mint">✓</span>Veiledning hele veien</li>
+            </ul>
+            <a href="#kontakt" class="mt-10 rounded-full border border-white/30 px-6 py-3.5 text-center font-semibold transition hover:bg-white hover:text-ink">Be om tilbud</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- FAQ -->
+    <section id="faq" class="mx-auto grid max-w-7xl scroll-mt-10 gap-12 px-6 py-24 lg:grid-cols-[1fr_1.6fr]">
       <div>
-        <h2 class="text-3xl font-bold mb-4">Kontakt meg</h2>
-        <p class="text-gray-700 mb-4">Vil du ha en enkel og profesjonell nettside?</p>
-        <p class="text-gray-700 mb-6">Send meg en e‑post: <a href="mailto:yassertameem84@gmail.com" class="text-[#00d1b2] underline">yassertameem84@gmail.com</a></p>
+        <h2 class="text-4xl font-bold leading-tight tracking-tight sm:text-5xl">Ofte stilte spørsmål</h2>
+        <p class="mt-5 max-w-sm leading-relaxed text-muted">Finner du ikke svaret? Send en e-post til <a href="mailto:yassertameem84@gmail.com" class="font-semibold text-deep underline underline-offset-4">yassertameem84@gmail.com</a>.</p>
       </div>
-      <img src="media/unnamed.png" class="w-40 h-40 rounded-full mx-auto" />
-    </div>
-  </section>
+      <div class="divide-y divide-rule border-y border-rule">
+        <details class="group py-6">
+          <summary class="flex cursor-pointer items-center justify-between gap-6 text-xl font-semibold">Hvor raskt kan jeg få nettsiden?<span class="text-2xl text-deep transition group-open:rotate-45">+</span></summary>
+          <p class="mt-4 max-w-2xl leading-relaxed text-muted">De fleste nettsider er ferdig publisert innen 3–5 dager etter at vi har avtalt innhold og design.</p>
+        </details>
+        <details class="group py-6">
+          <summary class="flex cursor-pointer items-center justify-between gap-6 text-xl font-semibold">Hva koster en nettside?<span class="text-2xl text-deep transition group-open:rotate-45">+</span></summary>
+          <p class="mt-4 max-w-2xl leading-relaxed text-muted">Mini-pakken med én side starter på kr 2 500, og Standard med 3–5 sider starter på kr 5 500. Du får alltid en fast pris før jeg begynner.</p>
+        </details>
+        <details class="group py-6">
+          <summary class="flex cursor-pointer items-center justify-between gap-6 text-xl font-semibold">Må jeg kunne noe om nettsider fra før?<span class="text-2xl text-deep transition group-open:rotate-45">+</span></summary>
+          <p class="mt-4 max-w-2xl leading-relaxed text-muted">Nei. Jeg veileder deg gjennom hele prosessen og forklarer uten teknisk fagprat.</p>
+        </details>
+        <details class="group py-6">
+          <summary class="flex cursor-pointer items-center justify-between gap-6 text-xl font-semibold">Hvem lager du nettsider for?<span class="text-2xl text-deep transition group-open:rotate-45">+</span></summary>
+          <p class="mt-4 max-w-2xl leading-relaxed text-muted">Små bedrifter og privatpersoner: frisører, håndverkere, kaféer, influensere, innholdsskapere og kunstnere som trenger en nettside eller portefølje.</p>
+        </details>
+        <details class="group py-6">
+          <summary class="flex cursor-pointer items-center justify-between gap-6 text-xl font-semibold">Fungerer nettsiden på mobil?<span class="text-2xl text-deep transition group-open:rotate-45">+</span></summary>
+          <p class="mt-4 max-w-2xl leading-relaxed text-muted">Ja. Alle nettsider bygges mobil først og tilpasser seg mobil, nettbrett og PC.</p>
+        </details>
+      </div>
+    </section>
+
+    <!-- KONTAKT -->
+    <section id="kontakt" class="mx-auto max-w-7xl scroll-mt-10 px-6 pb-24">
+      <div class="grid gap-12 rounded-[2rem] bg-ink p-8 text-white sm:p-14 lg:grid-cols-2">
+        <div>
+          <h2 class="text-4xl font-bold leading-tight tracking-tight sm:text-5xl">Klar for en nettside som jobber for deg?</h2>
+          <p class="mt-5 max-w-md text-lg leading-relaxed text-white/70">Skriv noen linjer om hva du trenger, så får du svar og et prisforslag.</p>
+          <p class="mt-10 text-white/50">E-post</p>
+          <a href="mailto:yassertameem84@gmail.com" class="text-xl font-semibold text-mint hover:underline">yassertameem84@gmail.com</a>
+          <p class="mt-6 text-white/50">Sted</p>
+          <p class="text-xl font-semibold">Arendal</p>
+        </div>
+
+        <form id="contact-form" class="space-y-5 rounded-3xl bg-paper p-7 text-ink sm:p-9">
+          <div>
+            <label for="name" class="mb-1.5 block text-sm font-bold">Navn</label>
+            <input id="name" type="text" required class="w-full rounded-xl border border-rule bg-white px-4 py-3.5 focus:border-deep focus:outline-none" />
+          </div>
+          <div>
+            <label for="email" class="mb-1.5 block text-sm font-bold">Din e-post</label>
+            <input id="email" type="email" required class="w-full rounded-xl border border-rule bg-white px-4 py-3.5 focus:border-deep focus:outline-none" />
+          </div>
+          <div>
+            <label for="msg" class="mb-1.5 block text-sm font-bold">Hva trenger du?</label>
+            <textarea id="msg" rows="4" required class="w-full rounded-xl border border-rule bg-white px-4 py-3.5 focus:border-deep focus:outline-none"></textarea>
+          </div>
+          <button type="submit" class="w-full rounded-full bg-ink px-6 py-4 font-semibold text-white transition hover:bg-deep">Send e-post</button>
+          <p class="text-center text-sm text-muted">Åpner e-postprogrammet ditt med meldingen ferdig utfylt.</p>
+        </form>
+      </div>
+    </section>
+  </main>
 
   <!-- FOOTER -->
-  <footer class="text-center py-6 text-gray-500 text-sm bg-white border-t">
-    © 2025 Yaser Hani Timim Solutions – Webutvikling<br />
-    Basert i Arendal<br />
-    <a href="personvern.html" class="text-[#00d1b2] underline">Personvern & cookies</a>
+  <footer class="bg-forest text-white/70">
+    <div class="mx-auto grid max-w-7xl gap-10 px-6 py-14 md:grid-cols-[1.4fr_1fr_1fr]">
+      <div>
+        <div class="flex items-center gap-3 text-white">
+          <img src="media/logo3.png" alt="" class="h-10 w-10 rounded-full object-cover" />
+          <span class="font-display text-xl font-bold">YT Solutions</span>
+        </div>
+        <p class="mt-4 max-w-xs leading-relaxed">Nettsider for små bedrifter og privatpersoner i Arendal.</p>
+      </div>
+      <div>
+        <p class="font-semibold text-white">Navigasjon</p>
+        <ul class="mt-4 space-y-2">
+          <li><a href="#prosjekt" class="hover:text-white">Prosjekt</a></li>
+          <li><a href="#tjenester" class="hover:text-white">Tjenester</a></li>
+          <li><a href="#pakker" class="hover:text-white">Priser</a></li>
+          <li><a href="#faq" class="hover:text-white">Spørsmål</a></li>
+        </ul>
+      </div>
+      <div>
+        <p class="font-semibold text-white">Kontakt</p>
+        <ul class="mt-4 space-y-2">
+          <li><a href="mailto:yassertameem84@gmail.com" class="hover:text-white">yassertameem84@gmail.com</a></li>
+          <li>Arendal</li>
+          <li><a href="personvern.html" class="hover:text-white">Personvern &amp; cookies</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="border-t border-white/10 py-5 text-center text-sm">© 2025 Yaser Hani Timim Solutions – Webutvikling</div>
   </footer>
-<!-- JS for hamburger menu -->
-<script>
-const menuBtn = document.getElementById('menu-btn');
-const mobileMenu = document.getElementById('mobile-menu');
 
-
-menuBtn.addEventListener('click', () => {
-mobileMenu.classList.toggle('hidden');
-});
-</script>
-
+  <script>
+    const menuBtn = document.getElementById('menu-btn');
+    const mobileMenu = document.getElementById('mobile-menu');
+    menuBtn.addEventListener('click', () => {
+      const open = mobileMenu.classList.toggle('hidden') === false;
+      menuBtn.setAttribute('aria-expanded', open);
+    });
+    mobileMenu.querySelectorAll('a').forEach(a => a.addEventListener('click', () => {
+      mobileMenu.classList.add('hidden');
+      menuBtn.setAttribute('aria-expanded', false);
+    }));
+    document.getElementById('contact-form').addEventListener('submit', (e) => {
+      e.preventDefault();
+      const n = document.getElementById('name').value;
+      const m = document.getElementById('email').value;
+      const t = document.getElementById('msg').value;
+      window.location.href = 'mailto:yassertameem84@gmail.com?subject=' + encodeURIComponent('Henvendelse fra nettsiden') + '&body=' + encodeURIComponent(t + '\n\nFra: ' + n + ' (' + m + ')');
+    });
+  </script>
 </body>
 </html>
